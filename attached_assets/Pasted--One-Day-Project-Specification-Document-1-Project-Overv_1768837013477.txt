@@ -1,0 +1,252 @@
+# One Day – Project Specification Document
+
+## 1. Project Overview
+
+**One Day** is a productivity and motivation-focused web platform designed mainly for students preparing for **placements, competitive exams, and government exams**. The core idea is simple but powerful:
+
+> *Focus on improving just **one day at a time**.*
+
+The platform helps students stay consistent, track daily study habits, compete healthily with peers, and store important academic resources in one place.
+
+---
+
+## 2. Problem Statement
+
+Many students:
+
+* Start preparation with motivation but lose consistency 🚶‍♂️
+* Don’t track daily effort, only results ❌
+* Feel isolated while preparing alone 😕
+* Misplace important notes, PDFs, and files 📂
+
+**One Day** solves this by combining **habit tracking + competition + storage + analytics** in a single platform.
+
+---
+
+## 3. Target Users
+
+* College students preparing for placements
+* Students preparing for government exams (UPSC, SSC, Banking, etc.)
+* Self-learners and competitive programmers
+* Anyone who wants to build a daily study habit
+
+---
+
+## 4. Core Features (Detailed)
+
+### 4.1 Authentication System
+
+* User Registration (Email / Phone)
+* Secure Login & Logout
+* Forgot Password / Reset Password
+* Optional: Google Login (OAuth)
+
+User Profile includes:
+
+* Name
+* Exam / Goal type
+* Daily study target (in hours)
+* Profile picture
+
+---
+
+### 4.2 Daily Streak System 🔥
+
+The heart of the platform.
+
+* Users mark each day as **Completed** if they study
+* A streak increases only if:
+
+  * Minimum study time is met
+  * Or tasks for the day are completed
+* Missing a day breaks the streak
+
+Displayed as:
+
+* 🔢 Current streak
+* 🏆 Longest streak
+* 📅 Monthly consistency calendar (GitHub-style heatmap)
+
+---
+
+### 4.3 Study Session Tracker ⏱️
+
+* Start / Stop study timer
+* Auto log study duration
+* Manual entry option (for flexibility)
+
+Daily Stats:
+
+* Total hours studied today
+* Subject-wise time split
+
+---
+
+### 4.4 Leaderboard System 🏆
+
+Designed to **motivate, not pressure**.
+
+Leaderboard Types:
+
+* Daily streak leaderboard
+* Weekly study hours leaderboard
+* Monthly consistency leaderboard
+
+Features:
+
+* Filter by exam type
+* Friends-only leaderboard
+* Rank movement indicator (↑ ↓)
+
+---
+
+### 4.5 File & Resource Storage 📁
+
+Personal academic cloud.
+
+* Upload PDFs, notes, images, links
+* Folder-based organization
+* Tag files (DSA, Aptitude, Current Affairs, etc.)
+* Quick search
+
+Security:
+
+* Private by default
+* Optional: Share with friends
+
+---
+
+### 4.6 Progress Tracking & Analytics 📊
+
+Visual insights into preparation.
+
+* Daily / Weekly / Monthly reports
+* Graphs for:
+
+  * Study hours
+  * Streak consistency
+  * Subject-wise effort
+
+AI-style insights (future scope):
+
+* "You study best between 6–9 AM"
+* "Your consistency drops on weekends"
+
+---
+
+### 4.7 Goal & Task Management 🎯 *(Suggested Feature)*
+
+* Set daily tasks (e.g., DSA practice, revision)
+* Weekly goals
+* Task completion affects streak
+
+---
+
+### 4.8 Community & Motivation 💬 *(Suggested Feature)*
+
+* Daily motivation quote
+* Anonymous study feed:
+
+  * "Studied 5 hrs today"
+* Like & react system
+
+No chatting → keeps platform distraction-free.
+
+---
+
+### 4.9 Reminder & Notification System 🔔
+
+* Daily study reminder
+* Streak break warning
+* Weekly summary notification
+
+---
+
+### 4.10 Dark Mode & Focus Mode 🌙 *(Suggested Feature)*
+
+* Dark / Light mode
+* Focus Mode:
+
+  * Hides leaderboard temporarily
+  * Locks distracting sections
+
+---
+
+## 5. Non-Functional Requirements
+
+### 5.1 Performance
+
+* Fast page load
+* Optimized database queries
+
+### 5.2 Security
+
+* Password hashing
+* Secure file storage
+* JWT-based authentication
+
+### 5.3 Scalability
+
+* Support thousands of users
+* Cloud-based architecture
+
+---
+
+## 6. Tech Stack (Suggested)
+
+### Frontend
+
+* React
+* Tailwind CSS
+* Chart.js / Recharts
+
+### Backend
+
+* Node.js + Express
+* REST API
+
+### Database
+
+* MongoDB (Users, Streaks, Files, Logs)
+
+### Storage
+
+* Cloud storage (Firebase / AWS S3)
+
+---
+
+## 7. Future Enhancements 🚀
+
+* AI study recommendations
+* Pomodoro mode
+* Mobile app
+* Offline progress sync
+* Mentor dashboards
+
+---
+
+## 8. Project Vision
+
+**One Day** is not about competing with others.
+
+> It’s about beating **your yesterday**, one day at a time.
+
+---
+
+## 9. Conclusion
+
+This project is:
+
+* Technically strong 💻
+* Resume-worthy 📄
+* Socially impactful 🌱
+
+Perfect for:
+
+* College projects
+* Hackathons
+* Portfolio showcase
+
+---
+
+*End of Document*
