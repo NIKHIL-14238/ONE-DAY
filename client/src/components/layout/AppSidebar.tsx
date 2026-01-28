@@ -5,14 +5,18 @@ import {
   Trophy, 
   FolderOpen, 
   User, 
-  LogOut
+  LogOut,
+  CheckSquare,
+  BarChart2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import logo from "@assets/generated_images/minimalist_abstract_logo_for_one_day_study_app.png";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-  { icon: Timer, label: "Study Session", href: "/study" },
+  { icon: CheckSquare, label: "Tasks", href: "/tasks" },
+  { icon: Timer, label: "Pomodoro", href: "/study" },
+  { icon: BarChart2, label: "Stats", href: "/stats" },
   { icon: Trophy, label: "Leaderboard", href: "/leaderboard" },
   { icon: FolderOpen, label: "Resources", href: "/resources" },
   { icon: User, label: "Profile", href: "/profile" },
