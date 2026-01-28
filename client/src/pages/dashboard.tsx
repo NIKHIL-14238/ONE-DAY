@@ -5,32 +5,86 @@ import { Play, TrendingUp, Calendar, Clock, Flame } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { format, subDays, startOfToday } from "date-fns";
+
 const HeatmapGrid = () => {
-  // Mock data for heatmap
-  const days = Array.from({ length: 364 }, (_, i) => {
-    const intensity = Math.random() > 0.7 ? Math.floor(Math.random() * 4) : 0;
-    return intensity;
+  // Generate mock data for the last 52 weeks (364 days)
+  const today = startOfToday();
+  const data = Array.from({ length: 364 }, (_, i) => {
+    const date = subDays(today, 363 - i);
+    // Random intensity: 0 (none), 1-2 (low), 3 (medium), 4 (high)
+    const intensity = Math.random() > 0.6 ? Math.floor(Math.random() * 4) + 1 : 0;
+    const hours = intensity === 0 ? 0 : (intensity * 1.5 + Math.random()).toFixed(1);
+    return { date, intensity, hours };
   });
+
+  // Group data into weeks (7 days each) for columns
+  const weeks = [];
+  for (let i = 0; i < data.length; i += 7) {
+    weeks.push(data.slice(i, i + 7));
+  }
 
   const getColor = (level: number) => {
     switch (level) {
-      case 1: return "bg-primary/30";
-      case 2: return "bg-primary/50";
-      case 3: return "bg-primary/70";
-      case 4: return "bg-primary";
-      default: return "bg-secondary";
+      case 1: return "bg-[#0e4429]"; // Low (LeetCode dark green)
+      case 2: return "bg-[#006d32]"; // Low-Medium
+      case 3: return "bg-[#26a641]"; // Medium
+      case 4: return "bg-[#39d353]"; // High
+      default: return "bg-[#161b22]"; // None (LeetCode empty)
     }
   };
 
+  const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
   return (
-    <div className="flex flex-wrap gap-1 w-full max-w-[800px] mt-4">
-      {days.map((level, i) => (
-        <div 
-            key={i} 
-            className={`h-2.5 w-2.5 rounded-sm ${getColor(level)} transition-all hover:scale-125 cursor-pointer`}
-            title={`Day ${i+1}: ${level > 0 ? 'Studied' : 'Rest'}`}
-        />
-      ))}
+    <div className="flex flex-col space-y-2 mt-4 overflow-x-auto pb-2">
+      <div className="flex gap-1 min-w-max">
+        {/* Day labels column */}
+        <div className="flex flex-col gap-1 pr-2 text-[10px] text-muted-foreground justify-between py-1">
+          {dayLabels.map((day, i) => (
+            <span key={day} className={i % 2 === 0 ? 'invisible' : ''}>{day}</span>
+          ))}
+        </div>
+
+        {/* The Grid */}
+        <div className="flex gap-1">
+          <TooltipProvider delayDuration={0}>
+            {weeks.map((week, weekIdx) => (
+              <div key={weekIdx} className="flex flex-col gap-1">
+                {week.map((day, dayIdx) => (
+                  <Tooltip key={dayIdx}>
+                    <TooltipTrigger asChild>
+                      <div
+                        className={`h-3 w-3 rounded-[2px] ${getColor(day.intensity)} transition-colors cursor-pointer hover:ring-1 hover:ring-primary/50`}
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent side="top" className="bg-[#0f172a] border-border text-xs px-2 py-1">
+                      <p className="font-semibold text-white">
+                        {day.hours} hours studied
+                      </p>
+                      <p className="text-muted-foreground">
+                        {format(day.date, "MMM do, yyyy")}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                ))}
+              </div>
+            ))}
+          </TooltipProvider>
+        </div>
+      </div>
+      
+      {/* Legend */}
+      <div className="flex items-center gap-2 text-[10px] text-muted-foreground self-end pt-2">
+        <span>Less</span>
+        <div className="h-3 w-3 rounded-[2px] bg-[#161b22]" />
+        <div className="h-3 w-3 rounded-[2px] bg-[#0e4429]" />
+        <div className="h-3 w-3 rounded-[2px] bg-[#006d32]" />
+        <div className="h-3 w-3 rounded-[2px] bg-[#26a641]" />
+        <div className="h-3 w-3 rounded-[2px] bg-[#39d353]" />
+        <span>More</span>
+      </div>
     </div>
   );
 };
